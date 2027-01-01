@@ -1,0 +1,4 @@
+# Hide the phone's own partitions from file managers. UDISKS_IGNORE is a
+# udisks2 client hint only; mount(8), fstab and flashing are untouched.
+ACTION=="add|change", SUBSYSTEM=="block", ENV{ID_PATH}=="platform-*.ufshci-scsi-*", ENV{UDISKS_IGNORE}="1"
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DM_NAME}=="dynpart-*", ENV{UDISKS_IGNORE}="1"
